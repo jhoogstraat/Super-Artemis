@@ -4,6 +4,7 @@ on:
   push:
     branches: [ 'unified-main' ]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -57,6 +58,12 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :app:testNonRoot_gameDebugUnitTest assembleNonRoot_gameDebug --stacktrace
+
+      - name: Upload armeabi-v7a APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: super-artemis-armeabi-v7a
+          path: app/build/outputs/apk/nonRoot_game/debug/*armeabi-v7a*.apk
 
       - name: Keep the test reports when a test fails
         if: failure()
